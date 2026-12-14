@@ -18,12 +18,14 @@ description: 读取用户给出的截图/图片文件，提取文字、表格转
 python -m screen_command providers
 ```
 
-- 列出 `windows available=True` → 可用（适配 **screen_command 0.4.0**，
+- 列出 `windows available=True` → 可用（适配 **screen_command 0.5.0**，
   Python 3.11–3.13）。按 README 安装后，在 screen-command 检出目录内以
   `.venv\Scripts\python -m screen_command ...` 运行（或把该 venv 的
   Scripts 目录加入 PATH）。
 - 未安装 → 克隆 `https://github.com/HarryHeYu/screen-command` 后按其
-  README 建 venv 并 `pip install -e .`；非 Windows 平台直接告知限制并停。
+  README 建 venv 并 `pip install -e .`；或者从该仓库 Releases 下载
+  `screen_command-0.5.0-py3-none-any.whl` 直接 `pip install`。非 Windows
+  平台直接告知限制并停。
 
 ## 命令配方
 
@@ -31,6 +33,8 @@ python -m screen_command providers
 python -m screen_command process <图片> --action ocr          # 提取纯文字
 python -m screen_command process <图片> --action table --md   # 表格→Markdown
 python -m screen_command process <图片> --action table --format CSV    # 表格→CSV
+python -m screen_command process <图片> --action table --format JSON   # 单表→记录数组
+python -m screen_command process <图片> --action table --format JSON-Structured  # 任意表数→结构化 JSON
 python -m screen_command process <图片> --action code --md    # 还原代码块
 python -m screen_command process <图片> --action formula --md # 公式→LaTeX
 python -m screen_command process <图片> --action explain      # 解读报错内容
@@ -41,6 +45,14 @@ python -m screen_command process <图片> --action ocr --output result.txt    # 
 
 action 专属参数用 `--opt KEY VALUE` 传递（如 save_image 的输出路径）；
 `--output` 只是把结果文本另存为文件。
+
+**表格的 JSON 有两种**：`--format JSON` 是「表头 → 值」的记录数组，只在
+恰好一张表时才有；图片里有多张表时它不会出现，命令会以退出码 2 报错，并在
+stderr 提示改用 `--format JSON-Structured`（形如
+`{"schema":"screen-command/table@1","table_count":2,"tables":[...]}`，每张表
+带 `header` / `rows` / `header_boxes` / `row_boxes`）。拿到报错别当成"没有
+表格"，换结构化格式再跑一次，或者用 `--md` 看 Markdown。Markdown 和 CSV
+始终包含全部表格，多张表之间空一行。
 
 ## 输出解读
 
