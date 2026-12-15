@@ -18,13 +18,13 @@ description: 读取用户给出的截图/图片文件，提取文字、表格转
 python -m screen_command providers
 ```
 
-- 列出 `windows available=True` → 可用（适配 **screen_command 0.5.0**，
+- 列出 `windows available=True` → 可用（适配 **screen_command 0.5.1**，
   Python 3.11–3.13）。按 README 安装后，在 screen-command 检出目录内以
   `.venv\Scripts\python -m screen_command ...` 运行（或把该 venv 的
   Scripts 目录加入 PATH）。
 - 未安装 → 克隆 `https://github.com/HarryHeYu/screen-command` 后按其
   README 建 venv 并 `pip install -e .`；或者从该仓库 Releases 下载
-  `screen_command-0.5.0-py3-none-any.whl` 直接 `pip install`。非 Windows
+  `screen_command-0.5.1-py3-none-any.whl` 直接 `pip install`。非 Windows
   平台直接告知限制并停。
 
 ## 命令配方
